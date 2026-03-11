@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keep The Beat!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <picture class="app-title-img" aria-label="Keep The Beat!">
+        <source media="(max-width: 799px)" srcset="images/titlewrapped.png"/>
+        <img alt="Keep The Beat!" src="images/title.png"/>
+      </picture>
+    </header>
+
+    <section class="controlsPanel controlsPanelActions" aria-label="game controls">
+      <div class="actionsRow actionsCentered wrapTight">
+        <button id="beginBtn" type="button" class="primary pulse">Begin Game</button>
+        <button id="pauseBtn" type="button" disabled>Pause (Space)</button>
+        <button id="settingsBtn" type="button">Game Settings</button>
+        <button id="downloadScoreBtn" type="button">Download Scorecard</button>
+        <button id="infoBtn" type="button">Information</button>
+      </div>
+    </section>
+
+    <section class="statusPanel" aria-label="status">
+      <div class="statusRow">
+        <div class="beatLights" id="beatLights" aria-label="beat indicator">
+          </div>
+
+        <div class="statusText">
+          <div class="phaseTitle" id="phaseTitle">Ready</div>
+          <div class="phaseSub" id="phaseSub">Press <strong>Begin Game</strong> to start.</div>
+        </div>
+      </div>
+
+      <div class="scoreInline">
+        <div class="scorePill">
+          <span class="scoreLabel">Average</span>
+          <span class="scoreValue" id="avgScoreOut">—</span>
+        </div>
+        <div class="scorePill">
+          <span class="scoreLabel">Last</span>
+          <span class="scoreValue" id="lastScoreOut">—</span>
+        </div>
+        <div class="scorePill">
+          <span class="scoreLabel">Beats</span>
+          <span class="scoreValue" id="roundsOut">0</span>
+        </div>
+        <div class="scorePill">
+          <span class="scoreLabel">Avg ms</span>
+          <span class="scoreValue" id="avgMsOut">—</span>
+        </div>
+        <div class="scorePill">
+          <span class="scoreLabel">Best ms</span>
+          <span class="scoreValue" id="bestMsOut">—</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="padsPanel" aria-label="drum pads">
+      <div class="padsRow">
+        <button id="kickBtn" type="button" class="padBtn kickPad" disabled>
+          <img src="images/kick.png" alt="" class="padIcon" />
+          <span class="padKey">⬅️ Left Arrow</span>
+        </button>
+
+        <button id="snareBtn" type="button" class="padBtn snarePad" disabled>
+          <img src="images/snare.png" alt="" class="padIcon" />
+          <span class="padKey">Right Arrow ➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="analysis" aria-label="feedback">
+      <div class="analysisGrid">
+        <div class="analysisCard fixedFeedbackCard" id="feedbackCard">
+          <div class="analysisLabel">Live Accuracy</div>
+          <div class="analysisBody" id="feedbackOut" aria-live="polite">
+            Press <strong>Begin Game</strong> to start.
+          </div>
+
+          <div class="scoreBarWrap" aria-hidden="true">
+            <div class="scoreBar" id="scoreBar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="endnotes"></footer>
+  </div>
+
+  <div aria-labelledby="introTitle" aria-modal="true" class="modal" id="introModal" role="dialog">
+    <div class="modalCard" role="document">
+      <div class="modalHeader">
+        <h2 id="introTitle" class="srOnly">Welcome</h2>
+        <img class="modalTitleImg" src="images/title.png" alt="Keep The Beat!" style="margin: 0 auto; max-width: 100%;" />
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 24px; margin-top: 16px; margin-bottom: 8px; flex-wrap: wrap;">
+        <div class="inlineControl">
+          <div class="settingsLabel">Select Rhythm</div>
+          <select id="introRhythmSel" class="compactSelect compactSelectAuto">
+            <option value="Generic Rock 1 110BPM.mid" data-bpm="110">Generic Rock 1</option>
+            <option value="Generic Rock 2 92BPM.mid" data-bpm="92">Generic Rock 2</option>
+            <option value="Rock Synchopated 1 92BPM.mid" data-bpm="92">Rock Synchopated 1</option>
+            <option value="Coldplay Fix You 70BPM.mid" data-bpm="70">Coldplay - Fix You</option>
+            <option value="Declan Mckenna Brazil 121BPM.mid" data-bpm="121">Declan McKenna - Brazil</option>
+            <option value="ABBA Waterloo 148BPM.mid" data-bpm="148">ABBA - Waterloo</option>
+            <option value="Queen Don't Stop Me Now 157BPM.mid" data-bpm="157">Queen - Don't Stop Me Now</option>
+            <option value="Tom Odell Another Love 123BPM.mid" data-bpm="123">Tom Odell - Another Love</option>
+            <option value="The Fray How To Save A Life 122BPM.mid" data-bpm="122">The Fray - How To Save A Life</option>
+          </select>
+        </div>
+        
+        <div class="inlineControl">
+          <div class="settingsLabel">Metronome (BPM)</div>
+          <div class="bpmRow">
+            <input id="introBpmRange" type="range" min="40" max="140" value="110" />
+            <input id="introBpmNum" type="number" min="40" max="140" value="110" style="width: 60px;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modalBody introBody">
+        <p><strong>Welcome to Keep The Beat!</strong></p>
+        <p><strong>Controls:</strong> Left Key = <strong>Kick</strong> - - Right Key = <strong>Snare</strong> - - Spacebar = <strong>Pause</strong></p>
+        <p>This game is designed to see how closely you can recplicate and keep to a more complex rhythm, and to practice and improve your consistency and accuracy. Once you select 'Begin Game', the chosen rhythm will play continuously and you have to copy it as accurately as possible. Rhythms will consist of two possible elements, the kick drum and the snare drum, and repeat every 4 beats (one bar) or 8 beats (two bars). Use the left and right arrow buttons to play them in time. You'll be given a score that updates in real time.</p>
+        <p>You can select one of several rhythms - including a few based on real tracks - and you can also adjust the tempo to change difficulty.</p>
+        <p>Keep practicing to drive your millisecond accuracy down, and download your scorecard to keep track of progress.</p>
+      </div>
+
+      <div class="modalActions modalActionsCentered" style="margin-bottom: 2px;">
+        <button class="primary pulse" id="introGotIt" type="button">Continue To Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="modalCard" role="document">
+      <div class="modalHeader"></div>
+      <div class="modalBody introBody">
+        <img class="modalTitleImg" src="images/title.png" alt="Keep The Beat!" style="margin-bottom: 12px;" />
+        <p><strong>Information And Instructions</strong></p>
+        <p><strong>Controls:</strong> Left Key = <strong>Kick</strong> - - Right Key = <strong>Snare</strong> - - Spacebar = <strong>Pause</strong></p>
+        <p>This game is designed to see how closely you can recplicate and keep to a more complex rhythm, and to practice and improve your consistency and accuracy. Once you select 'Begin Game', the chosen rhythm will play continuously and you have to copy it as accurately as possible. Rhythms will consist of two possible elements, the kick drum and the snare drum, and repeat every 4 beats (one bar) or 8 beats (two bars). Use the left and right arrow buttons to play them in time. You'll be given a score that updates in real time.</p>
+        <p>You can select one of several rhythms - including a few based on real tracks - and you can also adjust the tempo to change difficulty.</p>
+        <p>Keep practicing to drive your millisecond accuracy down, and download your scorecard to keep track of progress.</p>
+      </div>
+      <div class="modalActions modalActionsCentered">
+        <button id="infoOk" type="button" class="primary">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modalCard modalCardCompact" role="document">
+      <div class="modalHeader">
+        <h2 id="settingsTitle" style="margin-bottom: 16px; font-size: 18px; font-weight: 900;">Game Settings ⚙️</h2>
+      </div>
+      <div class="modalBody">
+        <div class="settingsSection">
+          <div class="settingsLabel">Select Rhythm</div>
+          <select id="rhythmSel" class="compactSelect">
+            <option value="Generic Rock 1 110BPM.mid" data-bpm="110">Generic Rock 1</option>
+            <option value="Generic Rock 2 92BPM.mid" data-bpm="92">Generic Rock 2</option>
+            <option value="Rock Synchopated 1 92BPM.mid" data-bpm="92">Rock Synchopated 1</option>
+            <option value="Coldplay Fix You 70BPM.mid" data-bpm="70">Coldplay - Fix You</option>
+            <option value="Declan Mckenna Brazil 121BPM.mid" data-bpm="121">Declan McKenna - Brazil</option>
+            <option value="ABBA Waterloo 148BPM.mid" data-bpm="148">ABBA - Waterloo</option>
+            <option value="Queen Don't Stop Me Now 157BPM.mid" data-bpm="157">Queen - Don't Stop Me Now</option>
+            <option value="Tom Odell Another Love 123BPM.mid" data-bpm="123">Tom Odell - Another Love</option>
+            <option value="The Fray How To Save A Life 122BPM.mid" data-bpm="122">The Fray - How To Save A Life</option>
+          </select>
+        </div>
+        
+        <div class="settingsSection" style="margin-top: 16px;">
+          <div class="settingsLabel">Metronome (BPM)</div>
+          <div class="bpmRow">
+            <input id="bpmRange" type="range" min="40" max="140" value="110" />
+            <input id="bpmNum" type="number" min="40" max="140" value="110" />
+          </div>
+        </div>
+      </div>
+      <div class="modalActions modalActionsCentered" style="margin-top: 16px;">
+        <button id="settingsCancel" type="button">Close</button>
+        <button id="settingsOk" type="button" class="primary">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+    <div class="modalCard">
+      <div class="modalTitle" id="summaryTitle" style="margin-bottom: 16px;">Score Summary</div>
+      <div class="modalBody">
+        <div class="analysisGrid" style="width: 100%;">
+          <div class="analysisCard scoreCardNarrow">
+            <div class="analysisLabel">Score Card</div>
+
+            <div class="scoreActions" style="margin-bottom: 16px;">
+              <input id="modalPlayerNameInput" type="text" inputmode="text" autocomplete="name" maxlength="32" placeholder="Click to enter your name" />
+              <button id="summaryDownload" type="button">Download Scorecard</button>
+            </div>
+
+            <div class="scoreGrid scoreGridVertical" id="summaryScoreOut">
+              </div>
+            
+            <div class="scoreFooter">Keep The Beat!</div>
+          </div>
+        </div>
+      </div>
+      <div class="modalActions modalActionsCentered" style="margin-top: 16px;">
+        <button class="primary pulse" id="summaryClose" type="button">Return to Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
